@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: kb-spike
+
+  # Multipart upload limits. Bumped for the spike — we'll cap these properly
+  # in Phase 1 and surface a clean 413 from the global exception handler.
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 25MB
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/kb
+    username: kb
+    password: kb
+    hikari:
+      maximum-pool-size: 5
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: llama3.2
+          temperature: 0.2
+      embedding:
+        options:
+          model: nomic-embed-text
+
+    vectorstore:
+      pgvector:
+        # Lets Spring AI create the vector_store table on first boot.
+        # In Phase 1 this flips to false and Flyway owns the schema.
+        initialize-schema: true
+        index-type: hnsw
+        distance-type: cosine_distance
+        # Must match the embedding model's dimensions:
+        #   text-embedding-004 (Gemini) → 768
+        dimensions: 768
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+logging:
+  level:
+    org.springframework.ai: INFO
+    org.springframework.web: INFO
+    com.ankit.kb: DEBUG

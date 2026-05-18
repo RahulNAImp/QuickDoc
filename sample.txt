@@ -1,0 +1,72 @@
+ACME ENGINEERING HANDBOOK
+Version 4.2 — Effective May 2026
+
+
+1. ON-CALL ROTATION
+
+Engineers on platform teams serve one-week on-call shifts. The rotation runs
+Monday 10:00 to the following Monday 10:00, local to the engineer's timezone.
+Handoffs happen at the start of the standup on Monday morning. The outgoing
+on-call walks the incoming on-call through any open incidents, recent pages,
+and anything they should watch for.
+
+If you cannot cover your scheduled week, you are responsible for finding a
+swap and updating the rotation in PagerDuty at least 48 hours before your
+shift starts. Last-minute swaps require manager approval.
+
+
+2. INCIDENT SEVERITY LEVELS
+
+We classify incidents into four levels:
+
+  SEV1: Customer-facing outage or data loss. Page immediately. Incident
+        commander assigned within 15 minutes. Post-mortem required within
+        five business days.
+
+  SEV2: Significant degradation affecting a subset of customers, or a
+        critical internal system down. Page during business hours. Triage
+        within one hour. Post-mortem required.
+
+  SEV3: Minor degradation, non-critical bug in production, or a single
+        customer impact. Ticket created, no page. Triage within one
+        business day.
+
+  SEV4: Cosmetic or low-impact issue. Backlog item.
+
+
+3. CODE REVIEW POLICY
+
+All production code requires at least one approving review from someone
+other than the author. Changes to authentication, billing, or data-handling
+code require two approvals, at least one from a senior engineer.
+
+Reviewers are expected to respond within one business day. If you cannot,
+reassign the review. Blocking a PR for more than two business days without
+comment is considered a process violation.
+
+Self-merge is allowed only for documentation-only changes and reverts of
+the author's own commits.
+
+
+4. DEPLOYMENT WINDOWS
+
+Production deploys are allowed Monday through Thursday, 09:00 to 16:00
+local time of the on-call engineer. Friday deploys require manager approval
+and a second engineer to monitor. No deploys are permitted between 16:00
+Friday and 09:00 Monday except for SEV1 fixes.
+
+The deploy freeze around the end-of-quarter close runs from the last
+Wednesday of the quarter through the first Monday of the new quarter.
+During the freeze, only SEV1 and SEV2 fixes ship.
+
+
+5. CONTRACTOR ACCESS
+
+Contractors receive read-only access to production systems by default.
+Write access to production requires sign-off from a director and is
+time-boxed to the contract end date. Contractors do not have access to
+customer PII unless explicitly scoped in a signed data-handling addendum.
+
+All contractor commits must be reviewed by a full-time engineer before
+merge, regardless of seniority. The "two approvals for sensitive code"
+rule still applies and one of the two must be a full-time engineer.

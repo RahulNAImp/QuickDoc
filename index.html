@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Mastery — Your Personal Coding Mentor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════ SIDEBAR ═══════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-glyph">⚡</span>
+      <span class="logo-text">DSA Mastery</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-item active" data-view="dashboard">
+        <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+      </a>
+      <a class="nav-item" data-view="roadmap">
+        <span class="nav-icon">🗺️</span><span class="nav-label">Roadmap</span>
+      </a>
+      <a class="nav-item" data-view="today">
+        <span class="nav-icon">📅</span><span class="nav-label">Today's Plan</span>
+      </a>
+      <a class="nav-item" data-view="progress">
+        <span class="nav-icon">📊</span><span class="nav-label">Progress</span>
+      </a>
+      <a class="nav-item" data-view="notes">
+        <span class="nav-icon">📝</span><span class="nav-label">Notes</span>
+      </a>
+    </nav>
+
+    <div class="streak-widget">
+      <div class="streak-flame">🔥</div>
+      <div class="streak-body">
+        <div class="streak-num" id="sidebarStreak">0</div>
+        <div class="streak-lbl">Day Streak</div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sf-label">Started</div>
+      <div class="sf-value" id="startDateDisplay">—</div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════ MAIN ═══════════════ -->
+  <main class="main" id="main">
+
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="topbar-title" id="topbarTitle">Dashboard</h1>
+        <p class="topbar-sub" id="topbarSub">Your DSA journey at a glance</p>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-chip"><span class="chip-lbl">Day</span><span class="chip-val" id="chipDay">—</span></div>
+        <div class="topbar-chip"><span class="chip-lbl">Phase</span><span class="chip-val" id="chipPhase">—</span></div>
+        <div class="topbar-chip"><span class="chip-lbl">Done</span><span class="chip-val" id="chipDone">0%</span></div>
+        <button class="btn-primary" id="actionBtn">Begin Journey</button>
+      </div>
+    </header>
+
+    <!-- ────── DASHBOARD VIEW ────── -->
+    <section class="view active" id="view-dashboard">
+
+      <!-- Welcome (pre-start) -->
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-hero">
+          <div class="welcome-badge">🎯 DSA Mastery Program</div>
+          <h2 class="welcome-h">From Zero to Interview-Ready</h2>
+          <p class="welcome-p">A structured 6-month journey through 11 phases of Data Structures &amp; Algorithms — taught like a world-class mentor. Deep understanding, not random grinding.</p>
+          <div class="welcome-stats">
+            <div class="ws-item"><div class="ws-val">137</div><div class="ws-lbl">Days</div></div>
+            <div class="ws-item"><div class="ws-val">11</div><div class="ws-lbl">Phases</div></div>
+            <div class="ws-item"><div class="ws-val">500+</div><div class="ws-lbl">Problems</div></div>
+            <div class="ws-item"><div class="ws-val">10</div><div class="ws-lbl">Daily Tasks</div></div>
+          </div>
+          <button class="btn-primary btn-xl" id="beginBtn">Start My Journey →</button>
+        </div>
+
+        <div class="welcome-phases">
+          <div class="wp-title">What you'll master</div>
+          <div class="wp-grid" id="phasePreviewGrid"></div>
+        </div>
+      </div>
+
+      <!-- Dashboard Grid (post-start) -->
+      <div class="dash-grid" id="dashGrid" style="display:none">
+
+        <div class="dcard today-dcard">
+          <div class="dcard-header">
+            <h3>Today's Mission</h3>
+            <span class="dcard-badge" id="todayDayBadge">Day 1</span>
+          </div>
+          <div id="dashTodayContent"></div>
+          <button class="btn-ghost" onclick="app.nav('today')">View Full Plan →</button>
+        </div>
+
+        <div class="dcard ring-dcard">
+          <div class="dcard-header"><h3>Overall Progress</h3></div>
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 120 120">
+              <circle class="ring-track" cx="60" cy="60" r="50"/>
+              <circle class="ring-fill"  cx="60" cy="60" r="50" id="ringFill"/>
+            </svg>
+            <div class="ring-inner">
+              <div class="ring-pct" id="ringPct">0%</div>
+              <div class="ring-sub">complete</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dcard phase-dcard">
+          <div class="dcard-header"><h3>Phases</h3></div>
+          <div id="dashPhaseList"></div>
+        </div>
+
+        <div class="dcard week-dcard">
+          <div class="dcard-header"><h3>This Week</h3></div>
+          <div class="week-row" id="weekRow"></div>
+        </div>
+
+        <div class="dcard cal-dcard">
+          <div class="dcard-header"><h3>Activity</h3></div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+
+        <div class="dcard quote-dcard">
+          <div class="dcard-header"><h3>Mentor Says</h3></div>
+          <div class="quote-body" id="quoteBody"></div>
+          <div class="quote-src"  id="quoteSrc"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ────── ROADMAP VIEW ────── -->
+    <section class="view" id="view-roadmap">
+      <div class="roadmap-wrap" id="roadmapWrap"></div>
+    </section>
+
+    <!-- ────── TODAY'S PLAN VIEW ────── -->
+    <section class="view" id="view-today">
+      <div class="today-wrap" id="todayWrap"></div>
+    </section>
+
+    <!-- ────── PROGRESS VIEW ────── -->
+    <section class="view" id="view-progress">
+      <div class="progress-wrap" id="progressWrap"></div>
+    </section>
+
+    <!-- ────── NOTES VIEW ────── -->
+    <section class="view" id="view-notes">
+      <div class="notes-wrap" id="notesWrap"></div>
+    </section>
+
+  </main>
+
+  <!-- Day Picker Modal -->
+  <div class="modal-overlay" id="dayPickerOverlay" style="display:none">
+    <div class="modal">
+      <div class="modal-title">Jump to Day</div>
+      <input class="modal-input" type="number" id="dayPickerInput" min="1" max="137" placeholder="Enter day (1–137)" />
+      <div class="modal-actions">
+        <button class="btn-ghost" id="dayPickerCancel">Cancel</button>
+        <button class="btn-primary" id="dayPickerGo">Go</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

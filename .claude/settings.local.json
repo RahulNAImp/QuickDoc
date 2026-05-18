@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -X POST http://localhost:8080/spike/ingest -F 'file=@/Users/rahulnandanwar/Documents/Stuff/Projects/Claude made project/Document Q&A/sample.txt')",
+      "Bash(python3 -m json.tool)"
+    ]
+  }
+}
